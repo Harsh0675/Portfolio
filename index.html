@@ -1,454 +1,524 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
-    <meta name="description" content="Harsh Nagar - Full-Stack Developer & Software Engineer Portfolio" />
-    <meta name="theme-color" content="#0b1120" />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://harshnagar.me/" />
-    <meta property="og:title" content="Harsh Nagar | Software Developer Portfolio" />
-    <meta property="og:description" content="Full-stack developer building scalable web systems and modern user experiences." />
-    <meta property="og:image" content="https://harshnagar.me/images/profile-photo.jpg" />
-    <meta name="twitter:card" content="summary" />
-    <link rel="canonical" href="https://harshnagar.me/" />
-    <title>Harsh Nagar | Software Developer Portfolio</title>
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Harsh Nagar — Portfolio</title>
+<meta name="description" content="Harsh Nagar — developer building AI, web and mobile projects." />
+<meta name="theme-color" content="#0b0d12" />
+<link rel="canonical" href="https://harshnagar.me/" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://harshnagar.me/" />
+<meta property="og:title" content="Harsh Nagar | Software Developer Portfolio" />
+<meta property="og:description" content="Full-stack developer building AI-powered products and modern web experiences." />
+<meta property="og:image" content="https://harshnagar.me/images/profile-photo.jpg" />
+<meta name="twitter:card" content="summary" />
+<style>
+  :root {
+    --bg: #0b0d12;
+    --surface: rgba(255,255,255,0.04);
+    --surface-2: rgba(255,255,255,0.07);
+    --border: rgba(255,255,255,0.10);
+    --text: #e8eaf0;
+    --muted: #8b92a5;
+    --accent: #7c8cff;
+    --accent-2: #3ddbb6;
+    --radius: 22px;
+    --shadow: 0 10px 40px rgba(0,0,0,.35);
+    --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  }
+  [data-theme="light"] {
+    --bg: #f6f7fb;
+    --surface: rgba(255,255,255,0.75);
+    --surface-2: rgba(255,255,255,0.95);
+    --border: rgba(15,23,42,0.10);
+    --text: #0f172a;
+    --muted: #5b6478;
+    --shadow: 0 10px 30px rgba(15,23,42,.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: background .3s, color .3s;
+  }
+  body::before {
+    content: "";
+    position: fixed; inset: -20%;
+    background:
+      radial-gradient(40% 40% at 20% 10%, rgba(124,140,255,.20), transparent 60%),
+      radial-gradient(35% 35% at 85% 30%, rgba(61,219,182,.16), transparent 60%),
+      radial-gradient(40% 40% at 50% 100%, rgba(255,120,200,.10), transparent 60%);
+    filter: blur(40px);
+    z-index: -1;
+    animation: drift 18s ease-in-out infinite alternate;
+  }
+  @keyframes drift { to { transform: translate3d(3%, -2%, 0) scale(1.05); } }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+  .container { width: min(1120px, 92%); margin: 0 auto; }
 
-    <!-- Font Awesome Icons -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    />
-    
-    <link rel="stylesheet" href="styles.css?v=c8a6412" />
-  </head>
-  <body>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
-    <!-- Interactive Background Canvas -->
-    <canvas id="particle-canvas" aria-hidden="true"></canvas>
-    <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+  /* Nav */
+  .nav {
+    position: sticky; top: 16px; z-index: 50;
+    margin: 16px auto 0; width: min(1120px, 92%);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 14px 10px 20px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    backdrop-filter: blur(16px);
+    box-shadow: var(--shadow);
+  }
+  .logo { font-weight: 700; letter-spacing: -.02em; }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 6px; }
+  .nav-links a {
+    padding: 8px 14px; border-radius: 999px; font-size: 14px; color: var(--muted);
+    transition: color .2s, background .2s;
+  }
+  .nav-links a:hover { color: var(--text); background: var(--surface); }
+  .icon-btn {
+    border: 1px solid var(--border); background: var(--surface);
+    color: var(--text); border-radius: 999px; padding: 8px 12px;
+    font: inherit; font-size: 13px; cursor: pointer;
+  }
+  .icon-btn:hover { border-color: var(--accent); }
+  @media (max-width: 720px) { .nav-links { display: none; } }
 
-    <!-- Navigation Header -->
-    <header class="header">
-      <nav class="nav container" aria-label="Main navigation">
-        <a href="#top" class="logo">
-          <span class="logo-accent">&lt;</span>Harsh Nagar<span class="logo-accent"> /&gt;</span>
-        </a>
+  /* Hero */
+  .hero { padding: 90px 0 40px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--mono); font-size: 13px; color: var(--accent-2);
+    border: 1px solid var(--border); background: var(--surface);
+    padding: 6px 12px; border-radius: 999px;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 0 0 var(--accent-2); animation: pulse 2s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(61,219,182,.6); } 70% { box-shadow: 0 0 0 10px rgba(61,219,182,0); } 100% { box-shadow: 0 0 0 0 rgba(61,219,182,0); } }
+  h1 {
+    font-size: clamp(40px, 7vw, 84px); line-height: 1.02; letter-spacing: -.035em;
+    margin: 22px 0 18px; font-weight: 800;
+  }
+  .gradient-text {
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .lead { font-size: clamp(16px, 2vw, 20px); color: var(--muted); max-width: 640px; }
+  .typed { font-family: var(--mono); color: var(--accent); }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 13px 22px; border-radius: 999px; font-weight: 600; font-size: 15px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    transition: transform .2s, box-shadow .2s, border-color .2s;
+  }
+  .btn:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: var(--shadow); }
+  .btn.primary { background: linear-gradient(90deg, var(--accent), var(--accent-2)); color: #05070b; border-color: transparent; }
 
-        <div class="nav-menu" id="nav-menu">
-          <a href="#about" class="nav-link">About</a>
-          <a href="#skills" class="nav-link">Skills</a>
-          <a href="#projects" class="nav-link">Projects</a>
-          <a href="#contact" class="nav-link">Contact</a>
-          <a href="mailto:ngrharsh078@gmail.com" class="btn btn-sm btn-primary">Hire Me</a>
-        </div>
+  /* Bento grid */
+  .section { padding: 70px 0; }
+  .section-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 28px; flex-wrap: wrap; }
+  .section-head h2 { font-size: clamp(28px, 4vw, 40px); letter-spacing: -.03em; }
+  .kicker { font-family: var(--mono); color: var(--accent); font-size: 13px; text-transform: uppercase; letter-spacing: .12em; }
+  .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
+  .card {
+    position: relative; overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 26px;
+    backdrop-filter: blur(12px);
+    box-shadow: var(--shadow);
+    transition: transform .4s cubic-bezier(.2,.8,.2,1), border-color .3s;
+    transform-style: preserve-3d;
+  }
+  .card:hover { border-color: rgba(124,140,255,.5); }
+  .card::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(400px circle at var(--mx,50%) var(--my,50%), rgba(124,140,255,.18), transparent 40%);
+    opacity: 0; transition: opacity .3s;
+  }
+  .card:hover::after { opacity: 1; }
+  .span-2 { grid-column: span 2; }
+  .span-3 { grid-column: span 3; }
+  .span-4 { grid-column: span 4; }
+  .span-6 { grid-column: span 6; }
+  .row-2 { grid-row: span 2; }
+  .card h3 { font-size: 20px; letter-spacing: -.02em; margin-bottom: 8px; }
+  .card p { color: var(--muted); font-size: 15px; }
+  .emoji { font-size: 28px; margin-bottom: 14px; display: block; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .tag {
+    font-family: var(--mono); font-size: 12px; padding: 5px 10px; border-radius: 8px;
+    background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+  }
+  .big-number { font-size: 54px; font-weight: 800; letter-spacing: -.04em; }
+  .link-arrow { display: inline-block; margin-top: 16px; color: var(--accent); font-weight: 600; font-size: 14px; }
+  .link-arrow:hover { text-decoration: underline; }
+  .stack-marquee { overflow: hidden; white-space: nowrap; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+  .stack-track { display: inline-flex; gap: 14px; animation: marquee 28s linear infinite; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  .stack-track .tag { font-size: 14px; padding: 10px 16px; }
 
-        <button class="mobile-toggle" id="mobile-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
-          <i class="fa-solid fa-bars"></i>
-        </button>
-      </nav>
-    </header>
+  /* Live GitHub feed */
+  .repo-list { display: grid; gap: 10px; }
+  .repo { display: flex; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border); transition: border-color .2s; }
+  .repo:hover { border-color: var(--accent); }
+  .repo b { font-size: 15px; }
+  .repo small { color: var(--muted); display: block; }
+  .repo .meta { color: var(--muted); font-size: 13px; white-space: nowrap; font-family: var(--mono); }
+  .loading { color: var(--muted); font-family: var(--mono); font-size: 14px; }
 
-    <main id="main-content">
-      <!-- Hero Section -->
-      <section class="hero" id="top">
-        <div class="container hero-content">
-          <div class="hero-copy">
-            <div class="badge-status">
-              <span class="pulse-dot"></span>
-              <span>Available for new opportunities</span>
-            </div>
+  /* Timeline */
+  .timeline { position: relative; padding-left: 24px; }
+  .timeline::before { content: ""; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(var(--accent), var(--accent-2)); border-radius: 2px; }
+  .tl-item { position: relative; margin-bottom: 22px; }
+  .tl-item::before { content: ""; position: absolute; left: -23px; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+  .tl-item .when { font-family: var(--mono); font-size: 13px; color: var(--accent-2); }
+  .tl-item h4 { font-size: 17px; margin: 2px 0; }
 
-            <h1 class="hero-title">
-              Crafting <span class="gradient-text">scalable web systems</span> & modern user experiences.
-            </h1>
+  /* Contact */
+  .contact { text-align: center; }
+  .contact h2 { font-size: clamp(32px, 5vw, 56px); letter-spacing: -.035em; margin-bottom: 14px; }
+  .contact p { color: var(--muted); margin-bottom: 26px; }
 
-            <p class="hero-text">
-              Hi, I'm <strong>Harsh Nagar</strong> — a software developer focused on building clean, scalable web products that are fast, intuitive, and designed to solve real problems.
-            </p>
+  footer { padding: 40px 0 60px; text-align: center; color: var(--muted); font-size: 14px; border-top: 1px solid var(--border); margin-top: 40px; }
 
-            <div class="hero-tags">
-              <span class="tech-tag"><i class="fa-brands fa-js"></i> JavaScript</span>
-              <span class="tech-tag"><i class="fa-brands fa-react"></i> React</span>
-              <span class="tech-tag"><i class="fa-brands fa-node-js"></i> Node.js</span>
-              <span class="tech-tag"><i class="fa-brands fa-python"></i> Python</span>
-              <span class="tech-tag"><i class="fa-solid fa-database"></i> SQL</span>
-            </div>
+  /* Command palette */
+  .palette-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.5); backdrop-filter: blur(6px); display: none; align-items: flex-start; justify-content: center; padding-top: 14vh; z-index: 100; }
+  .palette-backdrop.open { display: flex; }
+  .palette { width: min(560px, 92%); background: var(--surface-2); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow); overflow: hidden; }
+  .palette input { width: 100%; padding: 18px 20px; font: inherit; font-size: 16px; background: transparent; color: var(--text); border: 0; border-bottom: 1px solid var(--border); outline: none; }
+  .palette ul { list-style: none; max-height: 340px; overflow-y: auto; padding: 8px; }
+  .palette li { padding: 11px 14px; border-radius: 10px; cursor: pointer; display: flex; justify-content: space-between; color: var(--text); }
+  .palette li.active, .palette li:hover { background: var(--surface); outline: 1px solid var(--border); }
+  .palette li span { color: var(--muted); font-size: 13px; font-family: var(--mono); }
 
-            <div class="hero-actions">
-              <a class="btn btn-primary" href="#projects">
-                <span>View Projects</span> <i class="fa-solid fa-arrow-right"></i>
-              </a>
-              <a class="btn btn-secondary" href="#contact">
-                <i class="fa-regular fa-envelope"></i> <span>Get In Touch</span>
-              </a>
-              <a class="btn btn-secondary" href="https://github.com/Harsh0675" target="_blank" rel="noopener">
-                <i class="fa-brands fa-github"></i> <span>GitHub</span>
-              </a>
-            </div>
-          </div>
+  /* Reveal */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
 
-          <div class="hero-card reveal">
-            <div class="card-glow"></div>
-            <div class="avatar-wrapper">
-              <div class="avatar">
-                <img src="images/profile-photo.jpg" alt="Harsh Nagar profile photo" width="400" height="400" fetchpriority="high" />
-              </div>
-              <span class="avatar-status" title="Online & Ready"></span>
-            </div>
-            
-            <h3 class="profile-name">Harsh Nagar</h3>
-            <p class="profile-title">Full-Stack Developer</p>
-            <p class="profile-location"><i class="fa-solid fa-location-dot"></i> India</p>
-            <a class="profile-resume-link" href="Harsh_Nagar_Resume.pdf" download>
-              <i class="fa-solid fa-file-arrow-down"></i> View Resume
-            </a>
+  /* Responsive */
+  @media (max-width: 900px) {
+    .bento { grid-template-columns: repeat(2, 1fr); }
+    .span-2, .span-3, .span-4, .span-6 { grid-column: span 2; }
+    .row-2 { grid-row: span 1; }
+  }
+  @media (max-width: 560px) {
+    .bento { grid-template-columns: 1fr; }
+    .span-2, .span-3, .span-4, .span-6 { grid-column: span 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
 
-            <div class="profile-divider"></div>
+<nav class="nav">
+  <a href="#top" class="logo">Harsh<span>.</span>Nagar</a>
+  <div class="nav-links">
+    <a href="#work">Work</a>
+    <a href="#github">GitHub</a>
+    <a href="#journey">Journey</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div style="display:flex;gap:8px">
+    <button class="icon-btn" id="palette-btn" title="Command palette (Ctrl+K)">⌘K</button>
+    <button class="icon-btn" id="theme-btn" aria-label="Toggle theme">☾</button>
+  </div>
+</nav>
 
-            <div class="social-links">
-              <a href="https://github.com/Harsh0675" target="_blank" rel="noopener" aria-label="GitHub Profile">
-                <i class="fa-brands fa-github"></i>
-              </a>
-              <a href="mailto:ngrharsh078@gmail.com" aria-label="Email Me">
-                <i class="fa-solid fa-envelope"></i>
-              </a>
-              <a href="https://www.linkedin.com/in/harsh-nagar-61b18b2ab/" target="_blank" rel="noopener" aria-label="LinkedIn Profile">
-                <i class="fa-brands fa-linkedin-in"></i>
-              </a>
-              <a href="#contact" aria-label="Contact Section">
-                <i class="fa-solid fa-paper-plane"></i>
-              </a>
-            </div>
-          </div>
-        </div>
+<main id="top" class="container">
 
-        <a href="#about" class="scroll-down" aria-label="Scroll to About Section">
-          <i class="fa-solid fa-chevron-down"></i>
-        </a>
-      </section>
+  <!-- HERO -->
+  <section class="hero">
+    <span class="eyebrow"><span class="dot"></span> Available for new projects</span>
+    <h1>Hi, I'm <span class="gradient-text">Harsh Nagar</span>.<br/>I build AI &amp; web products.</h1>
+    <p class="lead">Full-stack developer focused on AI-powered apps, clean interfaces and tools people actually use. Currently: <span class="typed" id="typed"></span></p>
+    <div class="cta">
+      <a href="#work" class="btn primary">View my work →</a>
+      <a href="Harsh_Nagar_Resume.pdf" class="btn" download>Download résumé</a>
+      <a href="https://github.com/Harsh0675" target="_blank" rel="noopener" class="btn">GitHub ↗</a>
+    </div>
+  </section>
 
-      <!-- About Section -->
-      <section id="about" class="section">
-        <div class="container reveal">
-          <div class="section-heading text-center">
-            <p class="eyebrow"><i class="fa-solid fa-user"></i> About Me</p>
-            <h2>Passionate about code, architecture, and design.</h2>
-          </div>
-
-          <div class="about-grid">
-            <div class="about-text">
-              <p>
-                I am a software developer with a strong foundation in full-stack web development. I enjoy turning complex ideas into reliable, user-friendly digital experiences that balance perfo[...]
-              </p>
-              <p>
-                From building responsive interfaces to shaping backend logic and workflows, I focus on creating products that are practical, scalable, and genuinely useful for real users.
-              </p>
-
-              <div class="highlights">
-                <div class="highlight-item">
-                  <i class="fa-solid fa-check-circle"></i>
-                  <span>Clean & Modular Code Architecture</span>
-                </div>
-                <div class="highlight-item">
-                  <i class="fa-solid fa-check-circle"></i>
-                  <span>Responsive & Accessible UI/UX</span>
-                </div>
-                <div class="highlight-item">
-                  <i class="fa-solid fa-check-circle"></i>
-                  <span>Agile & Collaborative Workflow</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="stats-grid">
-              <div class="stat-card">
-                <div class="stat-icon"><i class="fa-solid fa-code"></i></div>
-                <strong class="stat-number">3+</strong>
-                <span class="stat-label">Years of Coding & Growth</span>
-              </div>
-              <div class="stat-card">
-                <div class="stat-icon"><i class="fa-solid fa-folder-open"></i></div>
-                <strong class="stat-number">10+</strong>
-                <span class="stat-label">Projects Completed</span>
-              </div>
-              <div class="stat-card">
-                <div class="stat-icon"><i class="fa-solid fa-laptop-code"></i></div>
-                <strong class="stat-number">100%</strong>
-                <span class="stat-label">Commitment to Quality</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Skills Section -->
-      <section id="skills" class="section section-alt">
-        <div class="container reveal">
-          <div class="section-heading text-center">
-            <p class="eyebrow"><i class="fa-solid fa-layer-group"></i> Technical Stack</p>
-            <h2>Technologies & capabilities.</h2>
-          </div>
-
-          <div class="skills-grid">
-            <div class="skill-category card">
-              <div class="category-header">
-                <i class="fa-solid fa-desktop category-icon"></i>
-                <h3>Frontend</h3>
-              </div>
-              <ul class="skill-list">
-                <li><i class="fa-brands fa-html5"></i> HTML5 & Semantic Web</li>
-                <li><i class="fa-brands fa-css3-alt"></i> Modern CSS3 & Flex/Grid</li>
-                <li><i class="fa-brands fa-js"></i> JavaScript (ES6+)</li>
-                <li><i class="fa-brands fa-react"></i> React & Modern UI</li>
-              </ul>
-            </div>
-
-            <div class="skill-category card">
-              <div class="category-header">
-                <i class="fa-solid fa-server category-icon"></i>
-                <h3>Backend & APIs</h3>
-              </div>
-              <ul class="skill-list">
-                <li><i class="fa-brands fa-node-js"></i> Node.js & Express</li>
-                <li><i class="fa-brands fa-python"></i> Python</li>
-                <li><i class="fa-solid fa-network-wired"></i> RESTful API Design</li>
-                <li><i class="fa-solid fa-lock"></i> Authentication & Security</li>
-              </ul>
-            </div>
-
-            <div class="skill-category card">
-              <div class="category-header">
-                <i class="fa-solid fa-database category-icon"></i>
-                <h3>Database & Tools</h3>
-              </div>
-              <ul class="skill-list">
-                <li><i class="fa-solid fa-database"></i> SQL / Relational DBs</li>
-                <li><i class="fa-brands fa-git-alt"></i> Git & Version Control</li>
-                <li><i class="fa-brands fa-github"></i> GitHub Actions & CI/CD</li>
-                <li><i class="fa-solid fa-terminal"></i> Command Line & Scripting</li>
-              </ul>
-            </div>
-
-            <div class="skill-category card">
-              <div class="category-header">
-                <i class="fa-solid fa-wand-magic-sparkles category-icon"></i>
-                <h3>Core Engineering</h3>
-              </div>
-              <ul class="skill-list">
-                <li><i class="fa-solid fa-diagram-project"></i> Data Structures & Algo</li>
-                <li><i class="fa-solid fa-gauge-high"></i> Web Performance Tuning</li>
-                <li><i class="fa-solid fa-mobile-screen"></i> Responsive Web Design</li>
-                <li><i class="fa-solid fa-bug"></i> Debugging & Testing</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Projects Section -->
-      <section id="projects" class="section">
-        <div class="container reveal">
-          <div class="section-heading text-center">
-            <p class="eyebrow"><i class="fa-solid fa-briefcase"></i> Featured Projects</p>
-            <h2>Selected engineering work built to solve real problems.</h2>
-          </div>
-
-          <div class="projects-grid">
-            <!-- Project 1: Student Management System -->
-            <article class="project-card card clickable-card" data-demo="student-management-system/index.html" tabindex="0" role="link">
-              <div class="project-header">
-                <div class="project-folder">
-                  <i class="fa-solid fa-graduation-cap"></i>
-                </div>
-                <div class="project-links">
-                  <a href="https://github.com/Harsh0675" target="_blank" rel="noopener" aria-label="View GitHub Profile" onclick="event.stopPropagation()">
-                    <i class="fa-brands fa-github"></i>
-                  </a>
-                  <a href="student-management-system/index.html" target="_blank" rel="noopener" aria-label="Live Demo App" onclick="event.stopPropagation()">
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                  </a>
-                </div>
-              </div>
-
-              <h3 class="project-title">College Student Management System</h3>
-              <p class="project-description">
-                A practical campus operations dashboard for managing student records, attendance, academic performance, and academic reporting with a focused workflow for staff and administrators[...]
-              </p>
-
-              <div class="project-tech">
-                <span>JavaScript ES6+</span>
-                <span>HTML5 / CSS3</span>
-                <span>LocalStorage API</span>
-                <span>CRUD Pipeline</span>
-                <span>CSV Export</span>
-              </div>
-
-              <div class="card-action-bar">
-                <a href="student-management-system/index.html" target="_blank" rel="noopener" class="btn btn-primary btn-sm" onclick="event.stopPropagation()">
-                  <i class="fa-solid fa-play"></i> Launch App
-                </a>
-              </div>
-            </article>
-
-            <!-- Project 2: Technical Insights Platform -->
-            <article class="project-card card clickable-card" data-demo="technical-insights-platform/index.html" tabindex="0" role="link">
-              <div class="project-header">
-                <div class="project-folder">
-                  <i class="fa-solid fa-newspaper"></i>
-                </div>
-                <div class="project-links">
-                  <a href="https://github.com/Harsh0675" target="_blank" rel="noopener" aria-label="View GitHub Profile" onclick="event.stopPropagation()">
-                    <i class="fa-brands fa-github"></i>
-                  </a>
-                  <a href="technical-insights-platform/index.html" target="_blank" rel="noopener" aria-label="Live Demo App" onclick="event.stopPropagation()">
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                  </a>
-                </div>
-              </div>
-
-              <h3 class="project-title">Technical Insights Platform</h3>
-              <p class="project-description">
-                A content-rich knowledge platform for developer documentation, technical articles, and engineering notes with a smoother reading experience and organized browsing flow.
-              </p>
-
-              <div class="project-tech">
-                <span>JavaScript</span>
-                <span>Architecture Notes</span>
-                <span>Reader Modal</span>
-                <span>Bookmarking</span>
-              </div>
-
-              <div class="card-action-bar">
-                <a href="technical-insights-platform/index.html" target="_blank" rel="noopener" class="btn btn-primary btn-sm" onclick="event.stopPropagation()">
-                  <i class="fa-solid fa-play"></i> Launch App
-                </a>
-              </div>
-            </article>
-
-            <!-- Project 3: Full-Stack Productivity Dashboard -->
-            <article class="project-card card clickable-card" data-demo="productivity-dashboard/index.html" tabindex="0" role="link">
-              <div class="project-header">
-                <div class="project-folder">
-                  <i class="fa-solid fa-list-check"></i>
-                </div>
-                <div class="project-links">
-                  <a href="https://github.com/Harsh0675" target="_blank" rel="noopener" aria-label="View GitHub Profile" onclick="event.stopPropagation()">
-                    <i class="fa-brands fa-github"></i>
-                  </a>
-                  <a href="productivity-dashboard/index.html" target="_blank" rel="noopener" aria-label="Live Demo App" onclick="event.stopPropagation()">
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                  </a>
-                </div>
-              </div>
-
-              <h3 class="project-title">Full-Stack Productivity Dashboard</h3>
-              <p class="project-description">
-                A productivity workspace designed to help users organize tasks, prioritize work, and track progress through a visual workflow that keeps daily execution simple and structured.
-              </p>
-
-              <div class="project-tech">
-                <span>Kanban Board</span>
-                <span>Priority Filters</span>
-                <span>Progress Bar</span>
-                <span>LocalStorage</span>
-              </div>
-
-              <div class="card-action-bar">
-                <a href="productivity-dashboard/index.html" target="_blank" rel="noopener" class="btn btn-primary btn-sm" onclick="event.stopPropagation()">
-                  <i class="fa-solid fa-play"></i> Launch App
-                </a>
-              </div>
-            </article>
-
-            <!-- Project 4: Weather Analytics Dashboard -->
-            <article class="project-card card clickable-card" data-demo="weather-analytics-dashboard/index.html" tabindex="0" role="link">
-              <div class="project-header">
-                <div class="project-folder">
-                  <i class="fa-solid fa-cloud-sun"></i>
-                </div>
-                <div class="project-links">
-                  <a href="https://github.com/Harsh0675" target="_blank" rel="noopener" aria-label="View GitHub Profile" onclick="event.stopPropagation()">
-                    <i class="fa-brands fa-github"></i>
-                  </a>
-                  <a href="weather-analytics-dashboard/index.html" target="_blank" rel="noopener" aria-label="Live Demo App" onclick="event.stopPropagation()">
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                  </a>
-                </div>
-              </div>
-
-              <h3 class="project-title">Real-Time Weather &amp; Climate Analytics</h3>
-              <p class="project-description">
-                An interactive climate dashboard for checking conditions, forecasting trends, and comparing environmental data across cities in a clear and user-friendly interface.
-              </p>
-
-              <div class="project-tech">
-                <span>Weather Engine</span>
-                <span>5-Day Forecast</span>
-                <span>Unit Converter</span>
-                <span>Hourly Visualizer</span>
-              </div>
-
-              <div class="card-action-bar">
-                <a href="weather-analytics-dashboard/index.html" target="_blank" rel="noopener" class="btn btn-primary btn-sm" onclick="event.stopPropagation()">
-                  <i class="fa-solid fa-play"></i> Launch App
-                </a>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- Contact Section -->
-      <section id="contact" class="section section-alt">
-        <div class="container reveal">
-          <div class="contact-box card">
-            <div class="contact-content">
-              <p class="eyebrow"><i class="fa-solid fa-paper-plane"></i> Get In Touch</p>
-              <h2>Let's build something extraordinary together.</h2>
-              <p class="contact-text">
-                I'm open to full-time opportunities, freelance collaborations, and product-based work where I can contribute with thoughtful code and strong execution.
-              </p>
-            </div>
-
-            <div class="contact-actions">
-              <a class="btn btn-primary btn-lg" href="mailto:ngrharsh078@gmail.com">
-                <i class="fa-solid fa-envelope"></i> Send Email
-              </a>
-              <button class="btn btn-secondary btn-lg" id="copy-email-btn">
-                <i class="fa-regular fa-copy"></i> <span id="copy-text">Copy Email</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="footer">
-      <div class="container footer-content">
-        <p>© <span id="year"></span> Harsh Nagar. Built with passion & clean code.</p>
-        <div class="footer-links">
-          <a href="https://github.com/Harsh0675" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub Profile</a>
-          <a href="mailto:ngrharsh078@gmail.com"><i class="fa-solid fa-envelope"></i> Email</a>
-          <a href="https://www.linkedin.com/in/harsh-nagar-61b18b2ab/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i> LinkedIn</a>
-          <a href="Harsh_Nagar_Resume.pdf" download><i class="fa-solid fa-file-arrow-down"></i> Resume</a>
-        </div>
+  <!-- BENTO -->
+  <section class="section" id="work">
+    <div class="section-head reveal">
+      <div>
+        <div class="kicker">Selected work</div>
+        <h2>Things I've built</h2>
       </div>
-    </footer>
+    </div>
 
-    <!-- Toast Notification -->
-    <div class="toast" id="toast">Email copied to clipboard!</div>
+    <div class="bento">
+      <article class="card span-4 row-2 reveal">
+        <span class="emoji">🤖</span>
+        <h3>AI-Powered FAQ Chatbot (RAG)</h3>
+        <p>A retrieval-augmented chatbot that answers questions from a knowledge base with cited sources. Built to show how grounded LLM answers work end to end.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">RAG</span><span class="tag">LLM APIs</span><span class="tag">Vector search</span></div>
+        <a class="link-arrow" href="https://github.com/Harsh0675/AI-Powered-FAQ-Chatbot-RAG" target="_blank" rel="noopener">View on GitHub →</a>
+      </article>
 
-    <script src="script.js"></script>
-  </body>
+      <article class="card span-2 reveal">
+        <span class="emoji">📊</span>
+        <h3>Productivity Dashboard</h3>
+        <p>Tasks, focus time and goals in one clean view.</p>
+        <div class="tags"><span class="tag">JavaScript</span></div>
+      </article>
+
+      <article class="card span-2 reveal">
+        <span class="emoji">🛒</span>
+        <h3>ShopVerse</h3>
+        <p>A storefront with cart and checkout flow.</p>
+        <div class="tags"><span class="tag">Web</span></div>
+      </article>
+
+      <article class="card span-2 reveal">
+        <span class="emoji">📝</span>
+        <h3>Smart Notes App</h3>
+        <p>Notes app with quick capture and search.</p>
+        <div class="tags"><span class="tag">Android</span></div>
+      </article>
+
+      <article class="card span-2 reveal">
+        <span class="emoji">🎓</span>
+        <h3>Student Management System</h3>
+        <p>Records, attendance and reports for schools.</p>
+        <div class="tags"><span class="tag">Web</span></div>
+      </article>
+
+      <article class="card span-2 reveal">
+        <span class="emoji">🌦️</span>
+        <h3>Weather Analytics</h3>
+        <p>Forecast visualisations and trend charts.</p>
+        <div class="tags"><span class="tag">Data viz</span></div>
+      </article>
+
+      <article class="card span-6 reveal" style="padding:22px 26px;">
+        <div class="kicker" style="margin-bottom:12px;">Stack I use</div>
+        <div class="stack-marquee">
+          <div class="stack-track">
+            <span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">HTML &amp; CSS</span><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">FastAPI</span><span class="tag">Android (Kotlin)</span><span class="tag">SQL</span><span class="tag">Git &amp; GitHub</span><span class="tag">LLM APIs</span>
+            <span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">HTML &amp; CSS</span><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">FastAPI</span><span class="tag">Android (Kotlin)</span><span class="tag">SQL</span><span class="tag">Git &amp; GitHub</span><span class="tag">LLM APIs</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card span-2 reveal">
+        <div class="big-number" id="repo-count">—</div>
+        <p>Public repositories on GitHub</p>
+      </article>
+
+      <article class="card span-2 reveal">
+        <div class="big-number" id="star-count">—</div>
+        <p>Total stars across repos</p>
+      </article>
+
+      <article class="card span-2 reveal">
+        <div class="big-number">24/7</div>
+        <p>Curiosity about building things</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- LIVE GITHUB -->
+  <section class="section" id="github">
+    <div class="section-head reveal">
+      <div>
+        <div class="kicker">Live from GitHub</div>
+        <h2>Recently updated</h2>
+      </div>
+      <a class="btn" href="https://github.com/Harsh0675?tab=repositories" target="_blank" rel="noopener">All repositories ↗</a>
+    </div>
+    <div class="card reveal">
+      <div class="repo-list" id="repo-list"><div class="loading">Loading repositories…</div></div>
+    </div>
+  </section>
+
+  <!-- JOURNEY -->
+  <section class="section" id="journey">
+    <div class="section-head reveal">
+      <div>
+        <div class="kicker">Journey</div>
+        <h2>Milestones</h2>
+      </div>
+    </div>
+    <div class="timeline reveal">
+      <div class="tl-item">
+        <div class="when">2026 — now</div>
+        <h4>Building AI-powered products</h4>
+        <p class="muted" style="color:var(--muted)">RAG systems, dashboards and tools for real users.</p>
+      </div>
+      <div class="tl-item">
+        <div class="when">2025</div>
+        <h4>Full-stack projects</h4>
+        <p style="color:var(--muted)">Web and Android apps: management systems, storefronts, productivity tools.</p>
+      </div>
+      <div class="tl-item">
+        <div class="when">Started</div>
+        <h4>Started coding</h4>
+        <p style="color:var(--muted)">First projects in HTML, CSS and JavaScript.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact reveal" id="contact">
+    <div class="kicker">Let's talk</div>
+    <h2>Have an idea? <span class="gradient-text">Let's build it.</span></h2>
+    <p>Open to internships, freelance work and collaborations.</p>
+    <div class="cta" style="justify-content:center">
+      <a class="btn primary" href="mailto:hello@harshnagar.me">Say hello ✉</a>
+      <a class="btn" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn" href="https://github.com/Harsh0675" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">© <span id="year"></span> Harsh Nagar · Built with plain HTML, CSS &amp; JavaScript</div>
+</footer>
+
+<!-- Command palette -->
+<div class="palette-backdrop" id="palette">
+  <div class="palette">
+    <input id="palette-input" placeholder="Jump to a section or project…" autocomplete="off" />
+    <ul id="palette-list"></ul>
+  </div>
+</div>
+
+<script>
+  // Year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Typing effect
+  const phrases = ['an AI chatbot', 'a web dashboard', 'an Android app', 'a clean portfolio'];
+  let pi = 0, ci = 0, deleting = false;
+  const typed = document.getElementById('typed');
+  (function type() {
+    const word = phrases[pi];
+    typed.textContent = deleting ? word.slice(0, ci--) : word.slice(0, ci++);
+    let delay = deleting ? 40 : 90;
+    if (!deleting && ci > word.length) { deleting = true; delay = 1400; }
+    if (deleting && ci < 0) { deleting = false; ci = 0; pi = (pi + 1) % phrases.length; delay = 300; }
+    setTimeout(type, delay);
+  })();
+
+  // Theme toggle
+  const root = document.documentElement;
+  const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+  const saved = store.get('theme');
+  if (saved) root.setAttribute('data-theme', saved);
+  const themeBtn = document.getElementById('theme-btn');
+  const syncIcon = () => themeBtn.textContent = root.getAttribute('data-theme') === 'light' ? '☀' : '☾';
+  syncIcon();
+  themeBtn.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    store.set('theme', next);
+    syncIcon();
+  });
+
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Card spotlight follows cursor
+  document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('pointermove', e => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  // Live GitHub data
+  (async function loadGitHub() {
+    try {
+      const res = await fetch('https://api.github.com/users/Harsh0675/repos?per_page=100&sort=pushed');
+      if (!res.ok) throw new Error(res.status);
+      const repos = await res.json();
+      const own = repos.filter(r => !r.fork);
+      document.getElementById('repo-count').textContent = own.length;
+      document.getElementById('star-count').textContent = own.reduce((s, r) => s + r.stargazers_count, 0);
+      const list = document.getElementById('repo-list');
+      list.innerHTML = '';
+      own.slice(0, 6).forEach(r => {
+        const a = document.createElement('a');
+        a.className = 'repo';
+        a.href = r.html_url; a.target = '_blank'; a.rel = 'noopener';
+        a.innerHTML = `<div><b></b><small></small></div><div class="meta"></div>`;
+        a.querySelector('b').textContent = r.name;
+        a.querySelector('small').textContent = r.description || r.language || '';
+        a.querySelector('.meta').textContent = (r.language ? r.language + ' · ' : '') + '★ ' + r.stargazers_count;
+        list.appendChild(a);
+      });
+    } catch (err) {
+      document.getElementById('repo-list').innerHTML = '<div class="loading">Could not load GitHub right now. <a href="https://github.com/Harsh0675" style="color:var(--accent)">View on GitHub →</a></div>';
+    }
+  })();
+
+  // Command palette
+  const items = [
+    { label: 'Work', href: '#work' },
+    { label: 'Recently updated (GitHub)', href: '#github' },
+    { label: 'Journey', href: '#journey' },
+    { label: 'Contact', href: '#contact' },
+    { label: 'AI-Powered FAQ Chatbot', href: 'https://github.com/Harsh0675/AI-Powered-FAQ-Chatbot-RAG', ext: true },
+    { label: 'Download résumé', href: 'Harsh_Nagar_Resume.pdf' },
+    { label: 'Toggle theme', action: () => themeBtn.click() },
+  ];
+  const palette = document.getElementById('palette');
+  const pInput = document.getElementById('palette-input');
+  const pList = document.getElementById('palette-list');
+  let active = 0, shown = [];
+  function render() {
+    const q = pInput.value.toLowerCase();
+    shown = items.filter(i => i.label.toLowerCase().includes(q));
+    active = Math.min(active, Math.max(shown.length - 1, 0));
+    pList.innerHTML = shown.map((i, idx) =>
+      `<li class="${idx === active ? 'active' : ''}" data-i="${idx}"><span></span><span>${i.ext ? 'external' : (i.action ? 'action' : 'jump')}</span></li>`
+    ).join('');
+    pList.querySelectorAll('li').forEach((li, idx) => {
+      li.firstChild.textContent = shown[idx].label;
+      li.addEventListener('click', () => run(idx));
+    });
+  }
+  function run(idx) {
+    const i = shown[idx]; if (!i) return;
+    closePalette();
+    if (i.action) i.action();
+    else if (i.ext) window.open(i.href, '_blank', 'noopener');
+    else if (i.href.startsWith('#')) document.querySelector(i.href).scrollIntoView({ behavior: 'smooth' });
+    else window.location.href = i.href;
+  }
+  function openPalette() { palette.classList.add('open'); pInput.value = ''; active = 0; render(); pInput.focus(); }
+  function closePalette() { palette.classList.remove('open'); }
+  document.getElementById('palette-btn').addEventListener('click', openPalette);
+  pInput.addEventListener('input', () => { active = 0; render(); });
+  pInput.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown') { active = Math.min(active + 1, shown.length - 1); render(); e.preventDefault(); }
+    if (e.key === 'ArrowUp') { active = Math.max(active - 1, 0); render(); e.preventDefault(); }
+    if (e.key === 'Enter') run(active);
+    if (e.key === 'Escape') closePalette();
+  });
+  palette.addEventListener('click', e => { if (e.target === palette) closePalette(); });
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); palette.classList.contains('open') ? closePalette() : openPalette(); }
+  });
+</script>
+</body>
 </html>
