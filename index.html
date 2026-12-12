@@ -93,7 +93,9 @@
   @media (max-width: 720px) { .nav-links { display: none; } }
 
   /* Hero */
-  .hero { padding: 90px 0 40px; }
+  .hero { padding: 90px 0 40px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: center; }
+  .hero-photo { width: 260px; height: 260px; border-radius: 50%; object-fit: cover; object-position: top; border: 3px solid rgba(127,127,255,.45); box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+  @media (max-width: 860px) { .hero { grid-template-columns: minmax(0, 1fr); gap: 24px; } .hero-photo { order: -1; width: 150px; height: 150px; } }
   .eyebrow {
     display: inline-flex; align-items: center; gap: 8px;
     font-family: var(--mono); font-size: 13px; color: var(--accent-2);
@@ -241,6 +243,7 @@
 
   <!-- HERO -->
   <section class="hero">
+    <div>
     <span class="eyebrow"><span class="dot"></span> Available for new projects</span>
     <h1>Hi, I'm <span class="gradient-text">Harsh Nagar</span>.<br/>I build AI &amp; web products.</h1>
     <p class="lead">Full-stack developer focused on AI-powered apps, clean interfaces and tools people actually use. Currently: <span class="typed" id="typed"></span></p>
@@ -249,6 +252,8 @@
       <a href="Harsh_Nagar_Resume.pdf" class="btn" download>Download résumé</a>
       <a href="https://github.com/Harsh0675" target="_blank" rel="noopener" class="btn">GitHub ↗</a>
     </div>
+    </div>
+    <img class="hero-photo" src="images/profile-photo.jpg" alt="Harsh Nagar" width="260" height="260" />
   </section>
 
   <!-- BENTO -->
