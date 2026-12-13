@@ -222,6 +222,7 @@
     .reveal { opacity: 1; transform: none; }
   }
 </style>
+<link rel="stylesheet" href="chat-widget.css" />
 </head>
 <body>
 
@@ -534,5 +535,6 @@
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); palette.classList.contains('open') ? closePalette() : openPalette(); }
   });
 </script>
+<script src="chat-widget.js"></script>
 </body>
 </html>
