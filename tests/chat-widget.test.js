@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { parseSSE, waitForServer } = require('../chat-widget.js');
+const { parseSSE, waitForServer, plainText } = require('../chat-widget.js');
 
 test('parseSSE reads tokens, errors and keeps the unfinished part', () => {
   const token = 'data: {"choices":[{"delta":{"content":"Hi"}}]}';
@@ -22,4 +22,9 @@ test('waitForServer retries while the server is asleep', async () => {
 
 test('waitForServer gives up', async () => {
   assert.strictEqual(await waitForServer(async () => ({ ok: false }), 'x', { tries: 2, delay: 0 }), false);
+});
+
+test('plainText removes markdown marks but keeps the words and links', () => {
+  const reply = '## Projects\n- **HARSH-AI** uses `FastAPI`\n[Play](https://a.b/x_y) 2 * 3';
+  assert.strictEqual(plainText(reply), 'Projects\n- HARSH-AI uses FastAPI\nPlay (https://a.b/x_y) 2 * 3');
 });

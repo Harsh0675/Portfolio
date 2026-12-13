@@ -29,6 +29,13 @@ async function waitForServer(fetchFn, url, { tries = 30, delay = 3000 } = {}) {
   return false;
 }
 
+function plainText(text) {
+  return text
+    .replace(/\*\*|`/g, '')
+    .replace(/^#{1,6}\s+/gm, '')
+    .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '$1 ($2)');
+}
+
 function startChat() {
   const api = window.HARSH_AI_URL || 'https://harsh-ai-p7my.onrender.com';
   const root = document.createElement('div');
@@ -112,7 +119,7 @@ function startChat() {
         buffer = parsed.rest;
         for (const e of parsed.events) {
           if (e.error) error = e.error;
-          else { answer += e.token; out.textContent = answer; log.scrollTop = log.scrollHeight; }
+          else { answer += e.token; out.textContent = plainText(answer); log.scrollTop = log.scrollHeight; }
         }
       }
     } catch (e) {
@@ -120,7 +127,7 @@ function startChat() {
     }
     if (answer) history.push({ role: 'assistant', content: answer });
     else history.pop();
-    if (error || !answer) out.textContent = (answer ? answer + '\n\n' : '') + (error || 'No reply. Please try again.');
+    if (error || !answer) out.textContent = (answer ? plainText(answer) + '\n\n' : '') + (error || 'No reply. Please try again.');
     busy = false;
     send.disabled = false;
   }
@@ -139,5 +146,5 @@ function startChat() {
   form.addEventListener('submit', e => { e.preventDefault(); ask(input.value); });
 }
 
-if (typeof module !== 'undefined') module.exports = { parseSSE, waitForServer };
+if (typeof module !== 'undefined') module.exports = { parseSSE, waitForServer, plainText };
 else startChat();
