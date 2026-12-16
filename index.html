@@ -163,7 +163,6 @@
     font-family: var(--mono); font-size: 12px; padding: 5px 10px; border-radius: 8px;
     background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
   }
-  .big-number { font-size: 54px; font-weight: 800; letter-spacing: -.04em; }
   .link-arrow { display: inline-block; margin-top: 16px; color: var(--accent); font-weight: 600; font-size: 14px; }
   .link-arrow:hover { text-decoration: underline; }
   .stack-marquee { overflow: hidden; white-space: nowrap; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
@@ -353,20 +352,6 @@
         </div>
       </article>
 
-      <article class="card span-2 reveal">
-        <div class="big-number" id="repo-count">—</div>
-        <p>Public repositories on GitHub</p>
-      </article>
-
-      <article class="card span-2 reveal">
-        <div class="big-number" id="star-count">—</div>
-        <p>Total stars across repos</p>
-      </article>
-
-      <article class="card span-2 reveal">
-        <div class="big-number">24/7</div>
-        <p>Curiosity about building things</p>
-      </article>
     </div>
   </section>
 
@@ -496,8 +481,6 @@
       if (!res.ok) throw new Error(res.status);
       const repos = await res.json();
       const own = repos.filter(r => !r.fork);
-      document.getElementById('repo-count').textContent = own.length;
-      document.getElementById('star-count').textContent = own.reduce((s, r) => s + r.stargazers_count, 0);
       const list = document.getElementById('repo-list');
       list.innerHTML = '';
       own.slice(0, 6).forEach(r => {
